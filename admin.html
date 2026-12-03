@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#006b45">
+<title>MasterPay — Simple, Affordable, Accessible</title>
+<style>
+:root{--green:#006b45;--green2:#078457;--pale:#e8f5ee;--ink:#20252b;--muted:#68716e;--line:#e6e9e7;--bg:#f4f7f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:540px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 0 28px #0000000c;padding-bottom:82px;position:relative}
+.header{background:var(--green);color:#fff;padding:22px;display:flex;align-items:center;justify-content:space-between;min-height:100px}
+.brand{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:800}
+.logo{height:43px;width:43px;border-radius:11px;background:#e5f4eb;color:var(--green);display:grid;place-items:center;font-size:31px;font-weight:900}
+.head-actions{display:flex;gap:19px;align-items:center}
+.iconbtn{border:0;background:transparent;color:inherit;font-size:28px;padding:2px}
+.content{padding:24px 22px}
+.hello{font-size:30px;font-weight:800;margin:6px 0 8px}
+.phone{color:#68716e;font-size:17px}
+.verified{display:inline-flex;align-items:center;gap:4px;background:#dff2e7;color:#176d4b;border-radius:15px;padding:4px 9px;font-size:13px;margin-left:7px;font-weight:700}
+.balance{margin:25px 0 34px;padding:23px 22px;background:#fff;border:1px solid #edf0ee;border-radius:17px;box-shadow:0 7px 20px #00000010;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.balance small{display:block;font-size:17px;color:#535b57;margin-bottom:8px}
+.amount{font-size:clamp(27px,7vw,39px);font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.primary{background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px 17px;font-weight:700;font-size:16px;white-space:nowrap}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service{min-height:145px;border:1px solid #d9ddda;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 5px;color:#161b19;box-shadow:0 1px 2px #00000005}
+.service:active{background:var(--pale);transform:scale(.98)}
+.service svg{width:49px;height:49px;stroke:var(--green);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.service span{text-align:center;font-size:17px;line-height:1.25}
+.service small{font-size:14px}
+.banner{background:var(--green);color:white;text-align:center;border-radius:13px;padding:19px 8px;margin:31px 0 28px;font-weight:700;font-size:17px}
+.section-title{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:800;margin:0 0 17px}
+.textbtn{border:0;background:none;color:var(--green);font-size:16px}
+.tx-card{border:1px solid #edf0ee;border-radius:15px;padding:15px 14px;display:flex;align-items:center;gap:13px;box-shadow:0 5px 15px #00000009;margin-bottom:11px}
+.tx-icon{width:48px;height:48px;border:1px solid #c7d9cf;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:23px;background:#f5faf7}
+.tx-info{flex:1;min-width:0}
+.tx-info b{font-size:17px}
+.tx-info small{display:block;color:#68716e;margin-top:5px;font-size:14px}
+.tx-right{text-align:right;font-weight:800;white-space:nowrap}
+.status{display:inline-block;background:#dff2e7;color:#176d4b;border-radius:12px;padding:4px 8px;font-size:12px;margin-top:7px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);height:78px;background:#fff;border-top:1px solid #e3e7e4;display:grid;grid-template-columns:repeat(5,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.navbtn{border:0;background:#fff;color:#8a908d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px}
+.navbtn .ni{font-size:25px;line-height:1}
+.navbtn.active{color:var(--green);font-weight:700}
+.page{display:none}
+.page.active{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}
+.panel h2{margin:0 0 16px;font-size:22px}
+.field{margin:13px 0}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.field input,.field select{width:100%;padding:14px;border:1px solid #d9dfdb;border-radius:10px;background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.full{width:100%;margin-top:8px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.profile-row{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.empty{text-align:center;padding:35px 12px;color:var(--muted)}
+.notice{background:#fff7df;border:1px solid #f2dfaa;color:#6d5416;border-radius:11px;padding:12px;font-size:13px;line-height:1.45;margin:15px 0}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#202b25;color:#fff;padding:12px 18px;border-radius:10px;z-index:10;display:none;max-width:90%;font-size:14px}
+.modalbg{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal{background:#fff;width:min(540px,100%);border-radius:20px 20px 0 0;padding:23px 22px 30px;max-height:85vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modalhead h2{margin:0;font-size:22px}
+.close{border:0;background:#eef2ef;border-radius:50%;width:34px;height:34px;font-size:20px}
+.qbtn{width:100%;padding:13px;border:1px solid #b7e4c7;border-radius:10px;margin:7px 0;background:#e6f7ec;font-weight:700;text-align:left;cursor:pointer;font-size:14px}
+@media(min-width:600px){
+body{padding:20px 0}
+.app{border-radius:24px;overflow:hidden;min-height:calc(100vh - 40px)}
+.bottom{bottom:20px;border-radius:0 0 24px 24px}
+.modalbg{align-items:center}
+.modal{border-radius:20px}
+}
+@media(max-width:380px){
+.content{padding:20px 14px}
+.header{padding:18px 15px}
+.brand{font-size:23px}
+.services{gap:10px}
+.service{min-height:130px}
+.service span{font-size:15px}
+.balance{padding:18px 14px}
+.primary{padding:12px 11px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div class="brand"><div class="logo">M</div>MasterPay</div>
+  <div class="head-actions">
+    <button class="iconbtn" onclick="showToast('You are all caught up!')">♟</button>
+    <button class="iconbtn" onclick="openMenu()">☰</button>
+  </div>
+</header>
+
+<main class="content">
+
+<section id="homePage" class="page active">
+
+<h1 class="hello">Hello Jane</h1>
+<div class="phone">0712 345 678 <span class="verified">✓ Verified</span></div>
+
+<div class="balance">
+  <div>
+    <small>Wallet Balance</small>
+    <div class="amount" id="balanceText">KSh 2,500.00</div>
+  </div>
+  <button class="primary" onclick="openService('Top Up')">＋ Top Up</button>
+</div>
+
+<div class="services">
+
+<button class="service" onclick="openService('Send Money (M-Pesa)')">
+<svg viewBox="0 0 48 48"><path d="M6 13h36v25H6zM6 18c4 0 6-2 6-5m24 0c0 3 2 5 6 5M6 33c4 0 6 2 6 5m24 0c0-3 2-5 6-5"/><circle cx="24" cy="25" r="7"/></svg>
+<span>Send Money<br><small>(M-Pesa)</small></span>
+</button>
+
+<button class="service" onclick="openService('Send Money (MasterPay)')">
+<svg viewBox="0 0 48 48"><rect x="9" y="4" width="22" height="39" rx="4"/><path d="M15 10h10M18 37h4M28 18h14m-5-5 5 5-5 5M40 30H26m5-5-5 5 5 5"/></svg>
+<span>Send Money<br><small>(MasterPay)</small></span>
+</button>
+
+<button class="service" onclick="openService('Send Money (Bank)')">
+<svg viewBox="0 0 48 48"><path d="M4 17h40L24 5 4 17zm4 4h32M8 39h32M5 44h38M12 22v15m8-15v15m8-15v15m8-15v15"/></svg>
+<span>Send Money<br><small>(Bank)</small></span>
+</button>
+
+<button class="service" onclick="openService('Deposit')">
+<svg viewBox="0 0 48 48"><path d="M10 17 34 7l6 8-25 11-5-9zM9 20v23h31V18M15 27h18M15 34h12"/></svg>
+<span>Deposit</span>
+</button>
+
+<button class="service" onclick="openService('Pay Bill')">
+<svg viewBox="0 0 48 48"><path d="M11 5h27v38l-5-4-5 4-5-4-5 4-7-4zM17 15h15M17 22h15M17 29h10"/></svg>
+<span>Pay Bill</span>
+</button>
+
+<button class="service" onclick="openService('Pay Till')">
+<svg viewBox="0 0 48 48"><path d="M8 8h10v10H8zM30 8h10v10H30zM8 30h10v10H8zM30 30h4m6 0v10h-6M23 8v6m-5 9h8m-3-5v10m8-5h9"/></svg>
+<span>Pay Till</span>
+</button>
+
+<button class="service" onclick="openService('Withdraw')">
+<svg viewBox="0 0 48 48"><path d="M24 5v26m-9-9 9 9 9-9M7 38h34M32 30l9 8-9 8"/></svg>
+<span>Withdraw</span>
+</button>
+
+<button class="service" onclick="openService('Savings')">
+<svg viewBox="0 0 48 48"><path d="M8 20c-4 2-5 8-2 13l5 5h23l6-7 1-9-6-7-8-3-9 1-5 5zM14 18l-3-6 9 3m6-1 5-3m-5 13h1"/><path d="M38 23h5v9h-6"/></svg>
+<span>Savings</span>
+</button>
+
+<button class="service" onclick="openService('More')">
+<svg viewBox="0 0 48 48"><circle cx="9" cy="24" r="3" fill="#006b45"/><circle cx="24" cy="24" r="3" fill="#006b45"/><circle cx="39" cy="24" r="3" fill="#006b45"/></svg>
+<span>More</span>
+</button>
+
+</div>
+
+<div class="banner">MasterPay — Simple • Affordable • Accessible</div>
+
+<div class="section-title">
+Recent Transactions
+<button class="textbtn" onclick="navigate('history')">See all</button>
+</div>
+
+<div id="recentList"></div>
+</section>
+
+<section id="paymentsPage" class="page">
+<h1 class="hello">Payments</h1>
+<p class="muted">Choose how you want to send or pay.</p>
+<div class="panel">
+<button class="qbtn" onclick="openService('Send Money (M-Pesa)')">📱 Send to M-Pesa</button>
+<button class="qbtn" onclick="openService('Send Money (MasterPay)')">↔️ Send to another MasterPay user</button>
+<button class="qbtn" onclick="openService('Send Money (Bank)')">🏦 Send to Bank</button>
+<button class="qbtn" onclick="openService('Pay Bill')">🧾 Pay Bill</button>
+<button class="qbtn" onclick="openService('Pay Till')">▦ Pay Till</button>
+</div>
+</section>
+
+<section id="savingsPage" class="page">
+<h1 class="hello">Savings</h1>
+<p class="muted">Set money aside in your savings pocket.</p>
+<div class="panel">
+<small class="muted">Savings balance</small>
+<div class="amount" id="savingsText">KSh 0.00</div>
+<button class="primary full" onclick="openService('Add to Savings')">＋ Add to Savings</button>
+<button class="primary full" style="background:#e8f5ee;color:#006b45" onclick="openService('Withdraw Savings')">Withdraw Savings</button>
+</div>
+</section>
+
+<section id="historyPage" class="page">
+<h1 class="hello">Transaction History</h1>
+<p class="muted">Your recent wallet activity.</p>
+<div id="historyList"></div>
+</section>
+
+<section id="profilePage" class="page">
+<h1 class="hello">My Profile</h1>
+<div class="panel">
+<div class="profile-row"><b>Full name</b><span>Jane</span></div>
+<div class="profile-row"><b>Phone number</b><span>0712 345 678</span></div>
+<div class="profile-row"><b>Account status</b><span class="verified">✓ Verified</span></div>
+<div class="profile-row"><b>Account type</b><span>Personal</span></div>
+<button class="primary full" onclick="showToast('Profile editing will be available in a future version.')">Edit Profile</button>
+</div>
+<div class="notice">Demo version: your information and activity are stored only in this browser.</div>
+</section>
+
+</main>
+
+<nav class="bottom">
+<button class="navbtn active" data-tab="home" onclick="navigate('home')"><span class="ni">◆</span>Home</button>
+<button class="navbtn" data-tab="payments" onclick="navigate('payments')"><span class="ni">●</span>Payments</button>
+<button class="navbtn" data-tab="savings" onclick="navigate('savings')"><span class="ni">◉</span>Savings</button>
+<button class="navbtn" data-tab="history" onclick="navigate('history')"><span class="ni">▤</span>History</button>
+<button class="navbtn" data-tab="profile" onclick="navigate('profile')"><span class="ni">●</span>Profile</button>
+</nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modalbg" id="modalBg" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<div class="modalhead">
+<h2 id="modalTitle">Service</h2>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+let balance=Number(localStorage.getItem('mp_demo_balance')||2500);
+let savings=Number(localStorage.getItem('mp_demo_savings')||0);
+let transactions=JSON.parse(localStorage.getItem('mp_demo_transactions')||'[]');
+
+if(!transactions.length){
+transactions=[{
+type:'Sent to M-Pesa',
+amount:500,
+detail:'0712 345 678',
+date:'Today · 08:32 AM',
+direction:'out'
+}];
+localStorage.setItem('mp_demo_transactions',JSON.stringify(transactions));
+}
+
+function persist(){
+localStorage.setItem('mp_demo_balance',balance);
+localStorage.setItem('mp_demo_savings',savings);
+localStorage.setItem('mp_demo_transactions',JSON.stringify(transactions));
+updateUI();
+}
+
+function updateUI(){
+document.getElementById('balanceText').textContent=money(balance);
+document.getElementById('savingsText').textContent=money(savings);
+renderTransactions();
+}
+
+function escapeHtml(s){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function renderTransactions(){
+const row=t=>`
+<div class="tx-card">
+<div class="tx-icon">${t.direction==='in'?'↓':'↗'}</div>
+<div class="tx-info">
+<b>${escapeHtml(t.type)}</b>
+<small>${escapeHtml(t.date)}${t.detail?' · '+escapeHtml(t.detail):''}</small>
+</div>
+<div class="tx-right">
+${t.direction==='in'?'+':'−'} ${money(t.amount)}
+<br><span class="status">✓ Demo</span>
+</div>
+</div>`;
+
+document.getElementById('recentList').innerHTML=transactions.slice(0,3).map(row).join('');
+
+document.getElementById('historyList').innerHTML=transactions.length
+?transactions.map(row).join('')
+:'<div class="empty">No transactions yet.</div>';
+}
+
+function navigate(tab){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(tab+'Page').classList.add('active');
+
+document.querySelectorAll('.navbtn').forEach(b=>{
+b.classList.toggle('active',b.dataset.tab===tab);
+});
+
+window.scrollTo({top:0,behavior:'smooth'});
+updateUI();
+}
+
+function showToast(msg){
+const t=document.getElementById('toast');
+t.textContent=msg;
+t.style.display='block';
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>t.style.display='none',2600);
+}
+
+function closeModal(){
+document.getElementById('modalBg').style.display='none';
+}
+
+function openMenu(){
+document.getElementById('modalTitle').textContent='MasterPay Menu';
+
+document.getElementById('modalBody').innerHTML=`
+<button class="qbtn" onclick="closeModal();navigate('profile')">👤 My Profile</button>
+<button class="qbtn" onclick="closeModal();navigate('history')">🧾 Transaction History</button>
+<button class="qbtn" onclick="showToast('Help centre coming soon.');closeModal()">❔ Help & Support</button>
+<div class="notice">MasterPay demo. No real money is moved.</div>`;
+
+document.getElementById('modalBg').style.display='flex';
+}
+
+function openService(service){
+document.getElementById('modalTitle').textContent=service;
+
+if(service==='More'){
+document.getElementById('modalBody').innerHTML=`
+<button class="qbtn" onclick="openService('Top Up')">＋ Top Up</button>
+<button class="qbtn" onclick="showToast('Help centre coming soon.');closeModal()">❔ Help & Support</button>
+<button class="qbtn" onclick="showToast('Settings coming soon.');closeModal()">⚙ Settings</button>`;
+document.getElementById('modalBg').style.display='flex';
+return;
+}
+
+if(service==='Savings'){
+closeModal();
+navigate('savings');
+return;
+}
+
+let html=`
+<div class="notice">
+Demo only: this form simulates a transaction on this device.
+It does not connect to M-Pesa, banks or a payment network.
+</div>`;
+
+if(service==='Send Money (M-Pesa)'||service==='Send Money (MasterPay)'){
+html+=`
+<div class="field">
+<label>Recipient phone number</label>
+<input id="recipient" inputmode="tel" placeholder="e.g. 0712345678">
+</div>`;
+}
+
+if(service==='Send Money (Bank)'){
+html+=`
+<div class="field">
+<label>Bank</label>
+<select id="bank">
+<option>Equity Bank</option>
+<option>KCB Bank</option>
+<option>Co-operative Bank</option>
+<option>Absa Bank</option>
+<option>NCBA Bank</option>
+</select>
+</div>
+<div class="field">
+<label>Account number</label>
+<input id="recipient" placeholder="Enter account number">
+</div>`;
+}
+
+if(service==='Pay Bill'){
+html+=`
+<div class="field">
+<label>Paybill number</label>
+<input id="paybill" inputmode="numeric" placeholder="Enter paybill number">
+</div>
+<div class="field">
+<label>Account number</label>
+<input id="account" placeholder="Enter account number">
+</div>`;
+}
+
+if(service==='Pay Till'){
+html+=`
+<div class="field">
+<label>Buy Goods Till number</label>
+<input id="till" inputmode="numeric" placeholder="Enter till number">
+</div>`;
+}
+
+if(service==='Deposit'||service==='Top Up'){
+html+=`
+<div class="field">
+<label>Deposit method</label>
+<select id="method">
+<option>M-Pesa (simulation)</option>
+<option>Bank (simulation)</option>
+</select>
+</div>
+<div class="field">
+<label>Reference (optional)</label>
+<input id="reference" placeholder="Enter reference">
+</div>`;
+}
+
+if(service==='Withdraw'){
+html+=`
+<div class="field">
+<label>Withdraw to</label>
+<select id="method">
+<option>M-Pesa</option>
+<option>Bank</option>
+</select>
+</div>
+<div class="field">
+<label>Phone number / Bank account</label>
+<input id="recipient" placeholder="Enter destination">
+</div>`;
+}
+
+if(service==='Add to Savings'||service==='Withdraw Savings'){
+html+=`<p class="muted">Available savings: ${money(savings)}</p>`;
+}
+
+html+=`
+<div class="field">
+<label>Amount (KSh)</label>
+<input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="Enter amount">
+</div>
+<button class="primary full" onclick="submitService(${JSON.stringify(service)})">Continue</button>`;
+
+document.getElementById('modalBody').innerHTML=html;
+document.getElementById('modalBg').style.display='flex';
+}
+
+function submitService(service){
+const amount=Number(document.getElementById('amount')?.value);
+
+if(!Number.isFinite(amount)||amount<=0){
+showToast('Enter a valid amount.');
+return;
+}
+
+let detail='';
+const get=id=>document.getElementById(id)?.value.trim()||'';
+
+if(service.startsWith('Send Money'))detail=get('recipient');
+if(service==='Send Money (Bank)')detail=get('bank')+' · '+detail;
+if(service==='Pay Bill')detail=get('paybill')+' / '+get('account');
+if(service==='Pay Till')detail=get('till');
+if(service==='Deposit'||service==='Top Up')detail=get('method');
+if(service==='Withdraw')detail=get('recipient');
+
+if((service.startsWith('Send Money')||service==='Withdraw')&&!detail){
+showToast('Enter recipient details.');
+return;
+}
+
+if(service==='Pay Bill'&&(!get('paybill')||!get('account'))){
+showToast('Enter paybill and account number.');
+return;
+}
+
+if(service==='Pay Till'&&!get('till')){
+showToast('Enter till number.');
+return;
+}
+
+const isCredit=service==='Deposit'||service==='Top Up';
+const isSaveIn=service==='Add to Savings';
+const isSaveOut=service==='Withdraw Savings';
+
+if(isCredit){
+balance+=amount;
+}
+else if(isSaveIn){
+if(amount>balance){showToast('Insufficient wallet balance.');return;}
+balance-=amount;
+savings+=amount;
+}
+else if(isSaveOut){
+if(amount>savings){showToast('Insufficient savings balance.');return;}
+savings-=amount;
+balance+=amount;
+}
+else{
+if(amount>balance){showToast('Insufficient wallet balance.');return;}
+balance-=amount;
+}
+
+const type=isCredit?'Deposit received':
+isSaveIn?'Added to Savings':
+isSaveOut?'Withdrawn from Savings':service;
+
+transactions.unshift({
+type,
+amount,
+detail,
+date:new Date().toLocaleString(),
+direction:isCredit||isSaveOut?'in':'out'
+});
+
+persist();
+closeModal();
+showToast('Demo transaction completed. No real payment was made.');
+}
+
+updateUI();
+</script>
+</body>
+</html>
+
+GitHub: Create "index.html", paste everything, then click Commit changes.
+
+This is the demo version. Real M-Pesa and bank transactions will need payment integration later.
