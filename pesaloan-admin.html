@@ -847,7 +847,32 @@ document.getElementById("forgotPassword").addEventListener("click", async functi
     }
 
 });
+document.getElementById("forgotPassword").addEventListener("click", async function() {
 
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("loginMessage");
+
+    if (!email) {
+        message.style.color = "red";
+        message.textContent = "Enter your admin email first.";
+        return;
+    }
+
+    message.style.color = "#087f5b";
+    message.textContent = "Sending reset email...";
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://pesaloan254.co.ke/reset-password.html"
+    });
+
+    if (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+    } else {
+        message.textContent = "Reset email sent. Check your inbox.";
+    }
+
+});
 // ========================================
 // CHECK ADMIN PERMISSION
 // ========================================
