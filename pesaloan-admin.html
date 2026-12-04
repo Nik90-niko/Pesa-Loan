@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PesaLoan254 Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --green:#00663f;
+  --light:#eaf5ee;
+  --bg:#f4f7f5;
+  --text:#17251e;
+  --muted:#748078;
+  --border:#e5ece7;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.btn{background:var(--green);color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold}
+.btn.light{background:var(--light);color:var(--green)}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box{background:white;padding:30px;border-radius:16px;width:100%;max-width:390px}
+.brand{font-size:26px;font-weight:bold;color:var(--green)}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px}
+.message{font-size:13px;color:#c33;margin-top:12px}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:235px;background:var(--green);padding:20px 14px;color:white}
+.logo{font-size:23px;font-weight:bold;padding:10px 12px 25px}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;color:white;padding:14px;border-radius:8px;margin:4px 0}
+.nav.active,.nav:hover{background:#ffffff25}
+.main{margin-left:235px}
+.topbar{height:70px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid var(--border)}
+.topbar h1{font-size:20px}
+.badge{background:var(--light);color:var(--green);padding:8px 12px;border-radius:20px;font-size:12px}
+.content{padding:24px}
+.page{display:none}
+.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+.heading h2{margin:0}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card,.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:17px}
+.card small{color:var(--muted)}
+.card strong{display:block;font-size:25px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-top:16px}
+.panel h3{margin-top:0;font-size:16px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{background:var(--light);color:var(--green);border:0;padding:13px;border-radius:8px;font-weight:bold}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.status{background:var(--light);color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px}
+.status.off{background:#fff0f0;color:#b33}
+.actions{display:flex;gap:6px}
+.actions button{font-size:11px;padding:7px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.wide{grid-column:1/-1}
+.note{background:#f0f7f2;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;color:#365d46;margin-bottom:14px}
+.menu-btn{display:none}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:650px){
+.sidebar{transform:translateX(-100%);transition:.2s;z-index:10}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}
+.menu-btn{display:block;background:var(--green);color:white;border:0;padding:9px;border-radius:7px}
+.topbar{padding:0 12px}
+.topbar h1{font-size:16px}
+.badge{display:none}
+.content{padding:14px}
+.stats{gap:9px}
+.card{padding:13px}
+.card strong{font-size:20px}
+.form-grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+<form id="loginForm" class="login-box">
+<div class="brand">PesaLoan254</div>
+<p class="muted">Secure administrator login.</p>
+
+<div class="field">
+<label>Email address</label>
+<input id="email" type="email" required>
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" required>
+</div>
+
+<button class="btn" style="width:100%">Sign In</button>
+<div id="loginMessage" class="message"></div>
+</form>
+</div>
+
+<div id="app" class="hidden">
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">PesaLoan254</div>
+<button class="nav active" data-page="dashboard">▦ Dashboard</button>
+<button class="nav" data-page="providers">▣ Loan Providers</button>
+<button class="nav" data-page="articles">▤ Articles</button>
+<button class="nav" data-page="ads">▧ Advertisements</button>
+<button class="nav" data-page="subscribers">✉ Subscribers</button>
+<button class="nav" data-page="admins">♙ Admin Account</button>
+<button class="nav" id="logout">↪ Logout</button>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:10px">
+<button class="menu-btn" id="menuButton">☰</button>
+<h1 id="pageTitle">Admin Dashboard</h1>
+</div>
+<span class="badge">Authorized Administrator</span>
+</header>
+
+<div class="content">
+
+<section class="page active" id="page-dashboard">
+<div class="heading">
+<div>
+<h2>Dashboard Overview</h2>
+<p class="muted">Manage your PesaLoan254 website.</p>
+</div>
+<button class="btn light" id="refresh">Refresh</button>
+</div>
+
+<div class="stats">
+<div class="card"><small>Loan Providers</small><strong id="providerCount">—</strong></div>
+<div class="card"><small>Articles</small><strong id="articleCount">—</strong></div>
+<div class="card"><small>Advertisements</small><strong id="adCount">—</strong></div>
+<div class="card"><small>Subscribers</small><strong id="subscriberCount">—</strong></div>
+</div>
+
+<div class="grid">
+<div class="panel">
+<h3>Recent Loan Providers</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Provider</th><th>Status</th><th>Website</th></tr></thead>
+<tbody id="recentProviders"></tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h3>Quick Actions</h3>
+<div class="quick">
+<button data-open="providers">Manage Providers</button>
+<button data-open="articles">View Articles</button>
+<button data-open="ads">Manage Ads</button>
+<button data-open="subscribers">View Subscribers</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-providers">
+<div class="heading">
+<h2>Loan Providers</h2>
+<button class="btn" id="addProvider">+ Add Provider</button>
+</div>
+
+<div class="panel hidden" id="providerEditor">
+<h3 id="formTitle">Add Provider</h3>
+<form id="providerForm">
+<input type="hidden" id="recordId">
+
+<div class="form-grid">
+<div class="field">
+<label>Provider name</label>
+<input id="pName" required>
+</div>
+<div class="field">
+<label>Slug</label>
+<input id="pSlug" required>
+</div>
+<div class="field">
+<label>Official website</label>
+<input id="pWebsite" type="url">
+</div>
+<div class="field">
+<label>Review page</label>
+<input id="pReview">
+</div>
+<div class="field wide">
+<label>Description</label>
+<textarea id="pDescription" rows="3"></textarea>
+</div>
+<div class="field">
+<label>Status</label>
+<select id="pStatus">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+</div>
+</div>
+
+<button class="btn">Save Provider</button>
+<button type="button" class="btn light" id="cancelProvider">Cancel</button>
+<div id="providerMessage" class="message"></div>
+</form>
+</div>
+
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Name</th><th>Slug</th><th>Status</th><th>Website</th><th>Actions</th></tr>
+</thead>
+<tbody id="providersTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-articles">
+<div class="heading"><h2>Articles</h2></div>
+<div class="note">This section reads your existing articles. We will add editing and publishing controls after confirming your table columns.</div>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Title</th><th>Slug</th><th>Status</th><th>Created</th></tr></thead>
+<tbody id="articlesTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-ads">
+<div class="heading"><h2>Advertisements</h2></div>
+<div class="note">This section reads existing advertisement records. Editing controls will be added after checking your table structure.</div>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Advertisement</th><th>Status</th><th>Created</th></tr></thead>
+<tbody id="adsTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-subscribers">
+<div class="heading"><h2>Newsletter Subscribers</h2></div>
+<div class="note">Subscriber information should only be visible to administrators through Supabase RLS policies.</div>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Email</th><th>Name</th><th>Date</th></tr></thead>
+<tbody id="subscribersTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-admins">
+<div class="heading"><h2>Admin Account</h2></div>
+<div class="panel">
+<p class="muted">Only users listed in public.admin_users with role = admin can access this dashboard.</p>
+<div id="adminInfo" class="muted"></div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+/* Replace these two placeholders with your own Supabase values.
+   NEVER use the service_role key in browser HTML. */
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+
+let currentUser = null;
+const el = id => document.getElementById(id);
+
+function escapeHTML(value) {
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function showLogin(message="") {
+el("loginScreen").classList.remove("hidden");
+el("app").classList.add("hidden");
+el("loginMessage").textContent=message;
+}
+
+function showApp() {
+el("loginScreen").classList.add("hidden");
+el("app").classList.remove("hidden");
+el("adminInfo").textContent="Signed in as: "+(currentUser.email || "");
+}
+
+async function checkAdmin() {
+const {data:{session}} = await supabaseClient.auth.getSession();
+
+if(!session) {
+showLogin();
+return false;
+}
+
+currentUser=session.user;
+
+const {data,error}=await supabaseClient
+.from("admin_users")
+.select("role")
+.eq("user_id",currentUser.id)
+.maybeSingle();
+
+if(error || !data || data.role !== "admin") {
+await supabaseClient.auth.signOut();
+currentUser=null;
+showLogin("Access Denied - Not Admin");
+return false;
+}
+
+showApp();
+await loadDashboard();
+return true;
+}
+
+el("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+if(SUPABASE_URL==="YOUR_SUPABASE_URL" ||
+SUPABASE_ANON_KEY==="YOUR_ANON_KEY") {
+el("loginMessage").textContent="Add your Supabase URL and anon key in the script section first.";
+return;
+}
+
+const {error}=await supabaseClient.auth.signInWithPassword({
+email:el("email").value.trim(),
+password:el("password").value
+});
+
+if(error) {
+el("loginMessage").textContent=error.message;
+return;
+}
+
+await checkAdmin();
+});
+
+el("logout").addEventListener("click",async()=>{
+await supabaseClient.auth.signOut();
+currentUser=null;
+showLogin("You have signed out.");
+});
+
+supabaseClient.auth.onAuthStateChange(event=>{
+if(event==="SIGNED_OUT") showLogin();
+});
+
+function navigate(page) {
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+el("page-"+page).classList.add("active");
+
+document.querySelectorAll(".nav[data-page]").forEach(b=>
+b.classList.toggle("active",b.dataset.page===page)
+);
+
+const titles={
+dashboard:"Admin Dashboard",
+providers:"Loan Providers",
+articles:"Articles",
+ads:"Advertisements",
+subscribers:"Subscribers",
+admins:"Admin Account"
+};
+
+el("pageTitle").textContent=titles[page];
+el("sidebar").classList.remove("open");
+
+if(page==="providers") loadProviders();
+if(page==="articles") loadArticles();
+if(page==="ads") loadAds();
+if(page==="subscribers") loadSubscribers();
+}
+
+document.querySelectorAll(".nav[data-page]").forEach(b=>
+b.addEventListener("click",()=>navigate(b.dataset.page))
+);
+
+document.querySelectorAll("[data-open]").forEach(b=>
+b.addEventListener("click",()=>navigate(b.dataset.open))
+);
+
+el("menuButton").addEventListener("click",()=>
+el("sidebar").classList.toggle("open")
+);
+
+el("refresh").addEventListener("click",loadDashboard);
+
+async function getCount(table) {
+const {count,error}=await supabaseClient
+.from(table).select("*",{count:"exact",head:true});
+
+return error ? "—" : count ?? 0;
+}
+
+async function loadDashboard() {
+const [p,a,d,s]=await Promise.all([
+getCount("loan_providers"),
+getCount("articles"),
+getCount("advertisements"),
+getCount("newsletter_subscribers")
+]);
+
+el("providerCount").textContent=p;
+el("articleCount").textContent=a;
+el("adCount").textContent=d;
+el("subscriberCount").textContent=s;
+
+const {data,error}=await supabaseClient
+.from("loan_providers")
+.select("name,website,status,active")
+.order("created_at",{ascending:false})
+.limit(5);
+
+if(error) {
+el("recentProviders").innerHTML="<tr><td colspan='3'>Could not load providers. Check RLS.</td></tr>";
+return;
+}
+
+el("recentProviders").innerHTML=data.length ? data.map(p=>`
+<tr>
+<td>${escapeHTML(p.name)}</td>
+<td><span class="status">${escapeHTML(p.status || "active")}</span></td>
+<td>${p.website ? `<a href="${escapeHTML(p.website)}" target="_blank" rel="noopener">Visit</a>` : "—"}</td>
+</tr>`).join("") : "<tr><td colspan='3'>No providers found.</td></tr>";
+}
+
+async function loadProviders() {
+const {data,error}=await supabaseClient
+.from("loan_providers")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error) {
+el("providersTable").innerHTML=`<tr><td colspan="5">${escapeHTML(error.message)}</td></tr>`;
+return;
+}
+
+el("providersTable").innerHTML=data.length ? data.map(p=>`
+<tr>
+<td>${escapeHTML(p.name)}</td>
+<td>${escapeHTML(p.slug)}</td>
+<td><span class="status ${(p.status==="inactive"||p.active===false)?"off":""}">${escapeHTML(p.status || "active")}</span></td>
+<td>${p.website ? `<a href="${escapeHTML(p.website)}" target="_blank" rel="noopener">Visit</a>` : "—"}</td>
+<td class="actions">
+<button class="btn light" data-edit="${escapeHTML(p.id)}">Edit</button>
+<button class="btn" data-delete="${escapeHTML(p.id)}">Delete</button>
+</td>
+</tr>`).join("") : "<tr><td colspan='5'>No providers found.</td></tr>";
+
+el("providersTable").querySelectorAll("[data-edit]").forEach(b=>
+b.addEventListener("click",()=>editProvider(data.find(p=>String(p.id)===b.dataset.edit)))
+);
+
+el("providersTable").querySelectorAll("[data-delete]").forEach(b=>
+b.addEventListener("click",()=>deleteProvider(b.dataset.delete))
+);
+}
+
+function editProvider(p=null) {
+el("providerForm").reset();
+el("recordId").value=p?.id || "";
+el("formTitle").textContent=p?"Edit Provider":"Add Provider";
+
+if(p) {
+el("pName").value=p.name || "";
+el("pSlug").value=p.slug || "";
+el("pWebsite").value=p.website || "";
+el("pReview").value=p.review_page || "";
+el("pDescription").value=p.description || "";
+el("pStatus").value=p.status || (p.active===false?"inactive":"active");
+}
+
+el("providerEditor").classList.remove("hidden");
+}
+
+el("addProvider").addEventListener("click",()=>editProvider());
+el("cancelProvider").addEventListener("click",()=>el("providerEditor").classList.add("hidden"));
+
+el("providerForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const id=el("recordId").value;
+const status=el("pStatus").value;
+
+const row={
+name:el("pName").value.trim(),
+slug:el("pSlug").value.trim(),
+website:el("pWebsite").value.trim() || null,
+review_page:el("pReview").value.trim() || null,
+description:el("pDescription").value.trim() || null,
+status:status,
+active:status==="active"
+};
+
+const result=id
+? await supabaseClient.from("loan_providers").update(row).eq("id",id)
+: await supabaseClient.from("loan_providers").insert(row);
+
+if(result.error) {
+el("providerMessage").textContent=result.error.message;
+return;
+}
+
+el("providerMessage").textContent="Provider saved successfully.";
+el("providerEditor").classList.add("hidden");
+await loadProviders();
+await loadDashboard();
+});
+
+async function deleteProvider(id) {
+if(!confirm("Delete this provider?")) return;
+
+const {error}=await supabaseClient
+.from("loan_providers").delete().eq("id",id);
+
+if(error) {
+alert(error.message);
+return;
+}
+
+await loadProviders();
+await loadDashboard();
+}
+
+async function loadArticles() {
+const {data,error}=await supabaseClient
+.from("articles").select("*")
+.order("created_at",{ascending:false}).limit(300);
+
+el("articlesTable").innerHTML=error
+? `<tr><td colspan="4">${escapeHTML(error.message)}</td></tr>`
+: data.length ? data.map(a=>`
+<tr>
+<td>${escapeHTML(a.title || a.name || "Untitled")}</td>
+<td>${escapeHTML(a.slug || "—")}</td>
+<td>${escapeHTML(a.status || "—")}</td>
+<td>${a.created_at ? new Date(a.created_at).toLocaleDateString() : "—"}</td>
+</tr>`).join("")
+: "<tr><td colspan='4'>No articles found.</td></tr>";
+}
+
+async function loadAds() {
+const {data,error}=await supabaseClient
+.from("advertisements").select("*")
+.order("created_at",{ascending:false}).limit(300);
+
+el("adsTable").innerHTML=error
+? `<tr><td colspan="3">${escapeHTML(error.message)}</td></tr>`
+: data.length ? data.map(a=>`
+<tr>
+<td>${escapeHTML(a.title || a.name || "Advertisement")}</td>
+<td>${escapeHTML(a.status || "—")}</td>
+<td>${a.created_at ? new Date(a.created_at).toLocaleDateString() : "—"}</td>
+</tr>`).join("")
+: "<tr><td colspan='3'>No advertisements found.</td></tr>";
+}
+
+async function loadSubscribers() {
+const {data,error}=await supabaseClient
+.from("newsletter_subscribers").select("*")
+.order("created_at",{ascending:false}).limit(500);
+
+el("subscribersTable").innerHTML=error
+? `<tr><td colspan="3">${escapeHTML(error.message)}</td></tr>`
+: data.length ? data.map(s=>`
+<tr>
+<td>${escapeHTML(s.email || "—")}</td>
+<td>${escapeHTML(s.name || s.full_name || "—")}</td>
+<td>${s.created_at ? new Date(s.created_at).toLocaleDateString() : "—"}</td>
+</tr>`).join("")
+: "<tr><td colspan='3'>No subscribers found.</td></tr>";
+}
+
+if(SUPABASE_URL!=="YOUR_SUPABASE_URL" &&
+SUPABASE_ANON_KEY!=="YOUR_ANON_KEY") {
+checkAdmin();
+}
+</script>
+</body>
+</html>
