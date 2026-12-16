@@ -2,484 +2,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>PesaLoan254 | Compare Loans in Kenya</title>
-<meta name="description" content="Compare loan apps and digital lenders in Kenya. Explore loan reviews, borrowing guides, eligibility information and responsible borrowing tips with PesaLoan254.">
-<meta name="keywords" content="loans in Kenya, loan apps Kenya, Tala, Branch, Zenka, Timiza, Okash, loan reviews Kenya">
-<meta name="author" content="PesaLoan254">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://pesaloan254.co.ke/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read practical, independent guides to comparing loans, borrowing responsibly, avoiding scams and protecting your finances in Kenya.">
 <meta name="theme-color" content="#11151c">
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2B8WP35DDB"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-2B8WP35DDB');
-</script>
-
-<!-- Google AdSense -->
-<script async
-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6747756282252436"
-crossorigin="anonymous"></script>
-
+<title>Loan Guides and Articles | PesaLoan254</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fa;color:#202633;line-height:1.6}
-a{text-decoration:none}
-.container{width:92%;max-width:1150px;margin:auto}
-
-/* HEADER */
-header{background:#11151c;color:white;position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px #0002}
-.navbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:25px;font-weight:900;color:white}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fa;color:#202633;line-height:1.65}
+a{color:#087443}
+.container{width:min(1100px,92%);margin:auto}
+header{background:#11151c;color:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0002}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:900;color:white;text-decoration:none}
 .logo span{color:#20e743}
-.nav-links{display:flex;align-items:center;gap:22px}
-.nav-links a{color:white;font-size:14px;font-weight:bold}
-.nav-links a:hover{color:#20e743}
-.menu-btn{display:none;background:#20e743;color:#11151c;font-weight:bold;padding:9px 13px}
-
-/* HERO */
-.hero{background:linear-gradient(135deg,#11151c,#173b2c);color:white;padding:65px 20px}
-.hero-content{max-width:850px;margin:auto;text-align:center}
-.hero h1{font-size:39px;line-height:1.2;margin-bottom:18px}
+.nav a:not(.logo){color:white;text-decoration:none;font-size:14px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#11151c,#173b2c);color:white;padding:55px 16px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin-bottom:12px}
 .hero h1 span{color:#20e743}
-.hero p{color:#d9e3dd;font-size:17px;max-width:700px;margin:0 auto 25px}
-.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;background:#16b83a;color:white;padding:13px 22px;border-radius:30px;font-weight:bold;border:0;cursor:pointer}
-.btn:hover{background:#0b8e2b}
-.btn-outline{background:transparent;border:1px solid white}
-.btn-outline:hover{background:#ffffff18}
-
-/* SEARCH */
-.search-area{max-width:650px;margin:30px auto 0;display:flex;gap:8px}
-.search-area input{flex:1;min-width:0;padding:14px;border:0;border-radius:8px;font-size:15px;outline:none}
-
-/* SECTIONS */
-section{padding:45px 0}
-.section-heading{text-align:center;margin-bottom:28px}
-.section-heading h2{font-size:27px;color:#11151c;margin-bottom:8px}
-.section-heading p{color:#68717e}
-
-/* TRUST STRIP */
-.trust-strip{background:white;padding:20px 0}
-.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center}
-.trust-item strong{display:block;color:#087443;font-size:16px}
-.trust-item small{color:#68717e}
-
-/* PROVIDER CARDS */
-.provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.provider-card{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 12px #00000008;border:1px solid #edf0ee;transition:transform .2s}
-.provider-card:hover{transform:translateY(-4px)}
-.provider-card h3{font-size:21px;margin-bottom:8px;color:#11151c}
-.provider-card p{color:#66717d;font-size:14px;margin-bottom:15px}
-.provider-tag{display:inline-block;background:#e6f7ec;color:#087443;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
-.provider-card .btn{padding:10px 16px;font-size:13px}
-.provider-card .btn:focus,.btn:focus{outline:3px solid #83e99a;outline-offset:2px}
-
-/* ADVERTISEMENT */
-.ad-box{background:white;border:1px dashed #cbd2cc;border-radius:10px;padding:25px 15px;text-align:center;margin:25px auto;min-height:100px;color:#89918b;font-size:12px}
-.ad-box ins{display:block}
-
-/* ARTICLES */
-.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.article-card{background:white;border-radius:12px;padding:22px;box-shadow:0 3px 12px #00000008}
-.article-card h3{font-size:18px;margin-bottom:10px;color:#11151c}
-.article-card p{font-size:14px;color:#68717e;margin-bottom:15px}
-.read-more{color:#087443;font-weight:bold;font-size:14px}
-
-/* CALCULATOR */
-.calculator{background:white;padding:25px;border-radius:13px;max-width:650px;margin:auto;box-shadow:0 3px 12px #00000008}
-.calculator label{display:block;font-weight:bold;margin:15px 0 6px}
-.calculator input{width:100%;padding:13px;border:1px solid #ddd;border-radius:7px}
-.result{background:#e7f7ed;padding:17px;margin-top:18px;border-radius:8px}
-.result strong{font-size:23px;color:#087443}
-
-/* ABOUT */
-.about-box{background:white;padding:27px;border-radius:13px}
-
-/* NEWSLETTER */
-.newsletter{background:#11151c;color:white;padding:40px 20px;text-align:center}
-.newsletter h2{margin-bottom:10px}
-.newsletter p{color:#d4ddd7;margin-bottom:20px}
-.newsletter form{display:flex;gap:8px;max-width:520px;margin:auto}
-.newsletter input{flex:1;min-width:0;padding:13px;border:0;border-radius:7px}
-.newsletter button{white-space:nowrap}
-
-/* DISCLAIMER */
-.disclaimer{background:#fff8df;border-left:5px solid #e7b800;padding:17px;border-radius:8px;font-size:13px;color:#625522}
-
-/* FOOTER */
-footer{background:#0b1016;color:white;padding:35px 0 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
-footer h3{margin-bottom:12px}
-footer p{color:#b9c3bd;font-size:14px;margin-bottom:8px}
-footer a{color:#20e743;font-size:14px;display:block;margin:7px 0}
-.copyright{border-top:1px solid #ffffff20;text-align:center;padding-top:18px;margin-top:25px;color:#aab3ad;font-size:12px}
-
-/* MOBILE */
-@media(max-width:800px){
-.navbar{flex-wrap:wrap;padding:13px 0}
-.menu-btn{display:block}
-.nav-links{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:10px 0;gap:15px}
-.nav-links.show{display:flex}
-.hero{padding:50px 15px}
-.hero h1{font-size:30px}
-.provider-grid,.article-grid{grid-template-columns:repeat(2,1fr)}
-.footer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:520px){
-.provider-grid,.article-grid{grid-template-columns:1fr}
-.trust-grid{grid-template-columns:1fr;gap:18px}
-.hero h1{font-size:27px}
-.hero p{font-size:15px}
-.search-area{flex-direction:column}
-.search-area .btn{width:100%}
-.newsletter form{flex-direction:column}
-.newsletter button{width:100%}
-.footer-grid{grid-template-columns:1fr}
-.section-heading h2{font-size:23px}
-}
+.hero p{max-width:720px;margin:auto;color:#d9e3dd}
+.search{display:flex;gap:8px;max-width:640px;margin:24px auto 0}
+.search input{flex:1;min-width:0;padding:13px;border:0;border-radius:8px;font-size:16px}
+.search button,.button{border:0;border-radius:24px;padding:12px 19px;background:#16b83a;color:white;font-weight:bold;cursor:pointer;text-decoration:none}
+.search button:hover,.button:hover{background:#0b8e2b}
+main{padding:42px 0}
+.intro{text-align:center;margin-bottom:24px}
+.intro h2{color:#11151c;font-size:27px}
+.intro p{color:#68717e}
+.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid #edf0ee;border-radius:12px;padding:20px;box-shadow:0 3px 12px #00000008}
+.tag{display:inline-block;background:#e6f7ec;color:#087443;border-radius:18px;padding:4px 10px;font-size:12px;font-weight:bold;margin-bottom:9px}
+.card h3{font-size:18px;line-height:1.35;color:#11151c;margin-bottom:8px}
+.card p{font-size:14px;color:#68717e;margin-bottom:14px}
+.card a{font-size:14px;font-weight:bold;text-decoration:none}
+.empty{grid-column:1/-1;text-align:center;background:white;padding:25px;border-radius:12px;color:#68717e}
+.reader{display:none;background:white;border-radius:13px;padding:clamp(20px,5vw,44px);box-shadow:0 3px 12px #00000008}
+.reader.active{display:block}
+.library.hidden{display:none}
+.reader h1{font-size:clamp(26px,4vw,36px);line-height:1.25;color:#11151c;margin:8px 0 15px}
+.reader .summary{font-size:18px;color:#53606b;margin-bottom:24px}
+.reader .body-copy{max-width:780px}
+.reader .body-copy p{margin:0 0 18px}
+.reader .body-copy h2{font-size:21px;color:#11151c;margin:25px 0 9px}
+.back{display:inline-block;margin:0 0 20px;font-weight:bold;text-decoration:none}
+.notice{background:#fff8df;border-left:5px solid #e7b800;border-radius:7px;padding:15px;margin-top:30px;font-size:13px;color:#625522}
+.status{text-align:center;color:#68717e;padding:15px}
+footer{background:#0b1016;color:#b9c3bd;padding:26px 0;margin-top:30px;font-size:13px}
+footer .container{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #83e99a;outline-offset:3px}
+@media(max-width:800px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.article-grid{grid-template-columns:1fr}.search{flex-direction:column}.search button{width:100%}.nav{min-height:58px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="container navbar">
-<a href="index.html" class="logo">PesaLoan<span>254</span></a>
-<button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰ Menu</button>
-<nav class="nav-links" id="navLinks">
-<a href="#home">Home</a>
-<a href="#providers">Compare Loans</a>
-<a href="#articles">Articles</a>
-<a href="#calculator">Calculator</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
-</div>
+  <div class="container nav">
+    <a class="logo" href="#articles">PesaLoan<span>254</span></a>
+    <a href="#articles">All articles</a>
+  </div>
 </header>
-
-<section class="hero" id="home">
-<div class="hero-content">
-<h1>Find and Compare <span>Loan Options</span> in Kenya</h1>
-<p>Explore digital lending services, read loan app reviews, understand borrowing requirements and make informed financial decisions.</p>
-<div class="hero-buttons">
-<a href="#providers" class="btn">Compare Loan Providers</a>
-<a href="#articles" class="btn btn-outline">Read Loan Guides</a>
-</div>
-<div class="search-area">
-<input type="search" id="siteSearch" placeholder="Search loan providers or articles..." aria-label="Search providers and articles">
-<button class="btn" onclick="searchSite()">Search</button>
-</div>
-</div>
+<section class="hero">
+  <div class="container">
+    <h1>Loan Guides for <span>Informed Decisions</span></h1>
+    <p>Practical reading on comparing loan offers, understanding repayments, borrowing safely and protecting your personal information in Kenya.</p>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Search all articles..." aria-label="Search articles">
+      <button type="submit">Search</button>
+    </form>
+  </div>
 </section>
-
-<div class="trust-strip">
-<div class="container trust-grid">
-<div class="trust-item"><strong>Independent Information</strong><small>Research and educational content</small></div>
-<div class="trust-item"><strong>Loan Reviews</strong><small>Explore provider information</small></div>
-<div class="trust-item"><strong>Borrow Responsibly</strong><small>Understand costs before borrowing</small></div>
-</div>
-</div>
-
-<section id="providers">
-<div class="container">
-<div class="section-heading">
-<h2>Compare Loan Providers in Kenya</h2>
-<p>Explore our loan provider information and reviews.</p>
-</div>
-
-<div class="provider-grid" id="providerGrid">
-<div class="provider-card searchable">
-<span class="provider-tag">Loan Review</span>
-<h3>Branch</h3>
-<p>Explore information about the Branch loan app, its services and important borrowing considerations.</p>
-<a href="branch.html" class="btn">Read Branch Review →</a>
-</div>
-
-<div class="provider-card searchable">
-<span class="provider-tag">Loan Review</span>
-<h3>Tala</h3>
-<p>Learn about Tala, available services, eligibility considerations and how to check current loan terms.</p>
-<a href="tala.html" class="btn">Read Tala Review →</a>
-</div>
-
-<div class="provider-card searchable">
-<span class="provider-tag">Loan Review</span>
-<h3>Zenka</h3>
-<p>Explore Zenka information, borrowing considerations and important things to check before applying.</p>
-<a href="zenka.html" class="btn">Read Zenka Review →</a>
-</div>
-
-<div class="provider-card searchable">
-<span class="provider-tag">Loan Review</span>
-<h3>LendPlus Loan App</h3>
-<p>Explore LendPlus digital loans in Kenya. Check eligibility, loan costs and repayment terms.</p>
-<a href="lendplus.html" class="btn">Read LendPlus Review →</a>
-</div>
-
-<div class="provider-card searchable">
-<span class="provider-tag">Loan Review</span>
-<h3>Okash</h3>
-<p>Explore information about Okash, its services and responsible borrowing considerations.</p>
-<a href="okash.html" class="btn">Read Okash Review →</a>
-</div>
-</div>
-
-<div class="ad-box">Advertisement</div>
-</div>
-</section>
-
-<section id="articles" style="background:#edf1f5">
-<div class="container">
-<div class="section-heading">
-<h2>Latest Loan Guides and Articles</h2>
-<p>Learn more about borrowing, loan apps and financial safety.</p>
-</div>
-
-<div class="article-grid">
-<div class="article-card searchable">
-<span class="provider-tag">Loan Comparison Guide</span>
-<h3>Best Loan Apps in Kenya: A Complete Comparison Guide</h3>
-<p>Explore digital lending services in Kenya and learn how to compare borrowing costs, repayment periods, eligibility and lender information.</p>
-<a href="best-loan-apps-kenya.html" class="read-more">Read Full Article →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Branch Loan App in Kenya</h3>
-<p>Learn how Branch works, what to check before applying and how to review borrowing costs.</p>
-<a href="branch.html" class="read-more">Read Article →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Tala Loan App Review</h3>
-<p>Explore information about Tala, eligibility considerations and responsible borrowing.</p>
-<a href="tala.html" class="read-more">Read Article →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Zenka Loan App Review</h3>
-<p>Understand important details to consider when researching digital lending services.</p>
-<a href="zenka.html" class="read-more">Read Article →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>LendPlus Loan App</h3>
-<p>Explore LendPlus digital loans in Kenya. Check eligibility, loan costs and repayment terms.</p>
-<a href="lendplus.html" class="read-more">Read Article →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Okash Loan App Review</h3>
-<p>Explore information about Okash and what to understand before using a lending service.</p>
-<a href="okash.html" class="read-more">Read Article →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Responsible Borrowing Guide</h3>
-<p>Learn how to compare borrowing costs, repayment periods and your ability to repay.</p>
-<a href="#calculator" class="read-more">Use Loan Calculator →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>How to Compare Loan Costs</h3>
-<p>Before choosing a loan, compare the total amount you must repay, not just the advertised interest rate. Check for fees, the repayment date, late-payment charges and any other costs in the lender’s current terms. Ask the provider to explain anything unclear and compare offers for the same amount and repayment period.</p>
-<a href="#calculator" class="read-more">Estimate a Repayment →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Loan Application Checklist</h3>
-<p>Before applying, confirm the lender’s identity and current eligibility requirements. Review the amount offered, total repayment, due date and consequences of late payment. Use accurate information and apply only for an amount you can reasonably repay from your expected income.</p>
-<a href="#providers" class="read-more">Explore Provider Reviews →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>How to Spot Loan Scams</h3>
-<p>Be cautious of unexpected loan offers, pressure to act immediately or requests for your PIN, password or one-time security code. Confirm you are using the provider’s official website or app and verify its current details independently. Do not send money to an unknown person promising guaranteed approval or release of a loan.</p>
-<a href="#about" class="read-more">About PesaLoan254 →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Protecting Your Personal Information</h3>
-<p>Read a lender’s privacy notice before sharing personal or financial information. Check what data an app requests and why, and avoid sharing account passwords, PINs or verification codes. Install apps only from trusted sources, keep your device secure and contact the provider through verified channels if you have concerns.</p>
-<a href="#providers" class="read-more">Explore Provider Reviews →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>What to Do if You May Miss a Repayment</h3>
-<p>If you think you may miss a due date, review your loan agreement and contact the lender through an official channel as early as possible. Ask what options may be available and whether extra charges apply. Avoid taking another loan without carefully checking its full cost and whether the new repayment is affordable.</p>
-<a href="#calculator" class="read-more">Estimate a Repayment →</a>
-</div>
-
-<div class="article-card searchable">
-<h3>Understanding Loan Eligibility</h3>
-<p>Eligibility rules vary by provider and can change. A lender may assess information such as identity, income and repayment ability, but meeting basic requirements does not guarantee approval. Check the provider’s current criteria directly, submit truthful information and avoid anyone claiming they can guarantee a loan for an upfront fee.</p>
-<a href="#providers" class="read-more">Compare Loan Providers →</a>
-</div>
-</div>
-</div>
-</section>
-
-<section id="calculator">
-<div class="container">
-<div class="section-heading">
-<h2>Loan Repayment Calculator</h2>
-<p>Estimate repayments using an interest rate you enter.</p>
-</div>
-
-<div class="calculator">
-<label for="loanAmount">Loan Amount (KSh)</label>
-<input type="number" id="loanAmount" min="1" placeholder="Example: 10000">
-
-<label for="interestRate">Total Interest Rate (%)</label>
-<input type="number" id="interestRate" min="0" step="0.01" placeholder="Example: 10">
-
-<label for="loanPeriod">Repayment Period (Months)</label>
-<input type="number" id="loanPeriod" min="1" placeholder="Example: 3">
-
-<button class="btn" style="margin-top:20px" onclick="calculateLoan()">Calculate Repayment</button>
-
-<div class="result" id="calculatorResult" aria-live="polite">
-Enter your loan details to calculate an estimate.
-</div>
-
-<p style="font-size:12px;color:#777;margin-top:12px">
-This calculator uses a simple flat-interest estimate. Actual lender charges and repayment schedules may differ.
-</p>
-</div>
-</div>
-</section>
-
-<section id="about" style="background:#edf1f5">
-<div class="container">
-<div class="section-heading"><h2>About PesaLoan254</h2></div>
-<div class="about-box">
-<p>PesaLoan254 is an independent informational website that helps readers explore digital lending services and loan-related information in Kenya.</p>
-<br>
-<p>We publish loan reviews, educational articles and borrowing guides to help readers understand important considerations before making financial decisions.</p>
-<br>
-<p>PesaLoan254 is not a bank, lender or loan approval service. We do not issue loans or guarantee loan approvals.</p>
-</div>
-</div>
-</section>
-
-<section>
-<div class="container">
-<div class="disclaimer">
-<strong>Important Disclaimer</strong>
-<p>PesaLoan254 provides general information for educational purposes. We are not a lender and do not approve or issue loans. Loan terms, fees, interest rates and eligibility requirements can change. Always confirm current details directly with the relevant provider before making a financial decision.</p>
-</div>
-</div>
-</section>
-
-<section class="newsletter" id="contact">
-<div class="container">
-<h2>Stay Updated with PesaLoan254</h2>
-<p>Receive updates when we publish new loan reviews and financial guides.</p>
-
-<form action="https://formspree.io/f/xgakpanp" method="POST">
-<input type="email" name="email" placeholder="Enter your email address" required>
-<input type="hidden" name="_subject" value="New PesaLoan254 Newsletter Subscriber">
-<button type="submit" class="btn">Subscribe</button>
-</form>
-
-<p style="font-size:12px;margin-top:15px">You can unsubscribe from updates at any time.</p>
-</div>
-</section>
-
-<footer>
-<div class="container">
-<div class="footer-grid">
-<div>
-<a href="index.html" class="logo">PesaLoan<span>254</span></a>
-<p style="margin-top:12px">Loan information, reviews and educational guides for readers in Kenya.</p>
-</div>
-
-<div>
-<h3>Explore</h3>
-<a href="#home">Home</a>
-<a href="#providers">Compare Loans</a>
-<a href="#articles">Articles</a>
-<a href="#calculator">Calculator</a>
-</div>
-
-<div>
-<h3>Legal &amp; Contact</h3>
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms &amp; Conditions</a>
-<a href="disclaimer.html">Disclaimer</a>
-<a href="mailto:info@pesaloan254.co.ke">Contact Us</a>
-</div>
-</div>
-
-<div class="copyright">© 2026 PesaLoan254. All rights reserved.</div>
-</div>
-</footer>
-
+<main class="container">
+  <section id="library" class="library">
+    <div class="intro">
+      <h2>Loan Guides and Articles</h2>
+      <p id="countLabel">Browse practical guides. Select any title to read the full article.</p>
+    </div>
+    <div class="article-grid" id="articleGrid"></div>
+  </section>
+  <article id="reader" class="reader" aria-live="polite"></article>
+</main>
+<footer><div class="container"><span>© 2026 PesaLoan254</span><span>Independent educational information; not a lender or financial adviser.</span></div></footer>
 <script>
-function toggleMenu(){
-  document.getElementById("navLinks").classList.toggle("show");
+const articles = [
+  {title:"How to Compare Loan Offers in Kenya",category:"Comparing Loans",summary:"A practical way to compare offers on equal terms instead of choosing by a headline rate.",body:["Start by comparing the same amount over the same period. Write down the amount you will receive, every disclosed fee, the total amount due and each repayment date. A low advertised rate alone does not tell you the full cost.","Read the provider’s current agreement before accepting. If charges, dates or consequences of late payment are unclear, ask the provider through an official channel and keep its answer. Choose only an arrangement whose payments fit your budget."]},
+  {title:"Understanding the Total Cost of a Loan",category:"Loan Costs",summary:"Learn which figures to check before accepting a loan and how to ask about unclear charges.",body:["The total cost is more than the amount borrowed. Consider any interest, fees and other charges disclosed in the agreement, then add them to the principal to understand the full amount payable. Check whether the quoted figure applies to the whole term or to a shorter period.","Ask for the amount you will receive and the total amount you must repay in writing. Compare offers for the same amount and repayment period, and do not assume that a short loan is inexpensive just because it is repaid quickly."]},
+  {title:"Flat Interest and Reducing-Balance Interest",category:"Loan Costs",summary:"A plain-language distinction between two ways lenders may describe interest.",body:["With a flat-rate illustration, interest may be calculated against the original principal for the stated period. With a reducing-balance approach, interest is calculated on the remaining balance as it changes. The same stated percentage can therefore produce different costs under different methods.","Ask the provider which method its quote uses and how the payment schedule is calculated. Use the actual repayment schedule and total payable in the agreement rather than comparing percentages without their calculation method."]},
+  {title:"How Loan Repayment Dates Work",category:"Repayments",summary:"Plan around due dates, processing time and the lender’s stated payment instructions.",body:["Check the exact due date and time, accepted payment methods and any processing time described by the lender. A payment initiated on the due date may not be recorded immediately, depending on the method used. Keep the transaction confirmation until the lender shows the payment as received.","Add due dates to a calendar and set a reminder several days in advance. If you expect a delay or see a payment that has not been credited, contact the provider using verified contact details and share the transaction reference, not your PIN or password."]},
+  {title:"Making a Realistic Loan Repayment Budget",category:"Budgeting",summary:"Test whether scheduled repayments fit alongside essential expenses and irregular costs.",body:["List reliable take-home income and essential expenses such as housing, food, transport, utilities and existing debt payments. Include less frequent expenses by estimating their monthly share. What remains is not automatically available for a new loan; allow room for unexpected needs.","Compare each proposed payment with that realistic remainder. If repayment would depend on another loan, missed essentials or income that is uncertain, reconsider the amount or timing. A budget is a planning aid, not a guarantee that future expenses will stay fixed."]},
+  {title:"Borrowing for an Emergency: Questions to Ask",category:"Responsible Borrowing",summary:"A short checklist for urgent borrowing decisions when time and pressure are factors.",body:["Pause long enough to identify the exact amount needed and the date it is needed. Check whether a lower-cost option, payment arrangement or support from a trusted source is available. If borrowing remains necessary, compare the total payable and due date rather than relying on a promise of fast approval.","Read the agreement before accepting and avoid anyone demanding a payment to guarantee approval or release funds. Make sure the repayment source is realistic. Urgency does not remove the need to verify who is lending and what the agreement requires."]},
+  {title:"When a Short-Term Loan May Not Fit",category:"Responsible Borrowing",summary:"Recognize situations where a quick loan could make a financial gap harder to manage.",body:["A short-term loan may be difficult to manage when your next income is already committed to rent, food, school costs or other debts. It may also be unsuitable when income is irregular or the reason for borrowing is an ongoing monthly shortfall. In those cases, a fast disbursement does not solve the underlying mismatch.","Review your budget and the full repayment schedule before applying. Consider talking with the bill provider about a payment arrangement or seeking trusted, locally appropriate financial guidance. Avoid borrowing simply because an app displays an available limit."]},
+  {title:"How to Choose a Loan Amount",category:"Responsible Borrowing",summary:"Borrowing less can reduce the total obligation; decide from need and affordability, not an offered limit.",body:["Begin with the specific expense and calculate the smallest amount that addresses it. A provider’s maximum offer is not a recommendation to borrow that amount. Compare the total amount due at different loan sizes if the provider makes that information available.","Check that the repayment remains manageable after essential costs and existing commitments. Do not inflate an application or borrow extra for non-essential spending if doing so makes repayment uncertain."]},
+  {title:"Questions to Ask Before Accepting a Loan",category:"Loan Checklist",summary:"Use these questions to clarify the offer, payment plan and what happens if circumstances change.",body:["Ask: How much will I receive? What is the total amount due? When is each payment due? What fees or other charges may apply? What happens if a payment is late, and how can I contact support? Ask which terms are fixed and which depend on conditions in the agreement.","Read the answers alongside the written contract, not instead of it. If the provider will not explain a material term or the figures do not match, do not proceed until you understand the difference. Save a copy of the offer and agreement."]},
+  {title:"A Loan Application Checklist",category:"Loan Checklist",summary:"Prepare to apply carefully, verify the provider and review the terms before confirming.",body:["Before applying, confirm that you are using the provider’s official app or website and review its current eligibility and privacy information. Gather only information the genuine application requires, and enter it accurately. Do not share a PIN, account password or one-time security code with a person claiming to help.","Before accepting, review the amount received, total repayment, dates, fees and late-payment terms. Save the agreement and a payment schedule. An application or eligibility check does not guarantee that credit will be approved."]},
+  {title:"What Lenders May Consider in an Application",category:"Eligibility",summary:"Eligibility checks differ; understand why basic requirements do not promise approval.",body:["A provider may ask for information to verify identity and assess an application under its own current criteria. The exact information and decision process vary by provider and product. Meeting a stated minimum requirement does not mean an application will be accepted or that a particular amount will be offered.","Read the provider’s official eligibility information and give truthful, consistent answers. Avoid agents who promise approval in exchange for an upfront fee or who ask you to falsify details. Contact the provider directly if you need an explanation of its process."]},
+  {title:"Why Loan Applications May Be Declined",category:"Eligibility",summary:"Possible reasons vary; avoid repeated applications and ask the provider for its own guidance.",body:["Providers make decisions using their own policies and the information available to them. An application may not meet a provider’s criteria, information may need verification, or the requested amount may not fit the provider’s assessment. Only the provider can explain its decision in your case.","Check that your details are accurate and ask whether the provider offers a review or correction process. Avoid submitting repeated applications without understanding the effect, and do not pay a third party who claims it can change a lender’s decision."]},
+  {title:"Preparing Documents for a Loan Application",category:"Eligibility",summary:"Protect your documents and submit only what the verified provider says is required.",body:["Requirements vary, so check the provider’s current official instructions rather than relying on an old checklist. Make sure submitted details are accurate and that any document is sent through the provider’s verified secure process. Do not send sensitive documents to an unknown social media account or personal number.","Keep a record of what you submitted and when. If an unexpected person asks for additional documents, verify the request with the lender using contact details you independently confirmed. Never include your PIN or one-time security code in an application document."]},
+  {title:"What to Review in a Digital Loan Agreement",category:"Loan Checklist",summary:"Find the key details in the agreement before tapping accept or signing.",body:["Look for the lender’s legal identity, principal, amount disbursed, interest calculation, fees, repayment dates and total payable. Read clauses about missed payments, early payment, complaints, data handling and changes to terms. The exact contract structure varies, so review the document you are actually offered.","Save a copy that you can access later. If an important figure differs from the app screen or an explanation you received, ask the provider to clarify before accepting. Do not assume that a summary screen replaces the full agreement."]},
+  {title:"Understanding a Loan Repayment Schedule",category:"Repayments",summary:"Use the schedule to see when money is due and how each payment affects your balance.",body:["A repayment schedule should help you identify each due date and the amount expected. Review whether payments are equal or vary, whether any final payment differs, and how the balance changes after payments. Match those dates against your income and other obligations.","If the schedule is missing or confusing, ask the provider for an explanation before accepting. Keep the schedule with your agreement and compare it with your account after each payment. Report discrepancies promptly through official support."]},
+  {title:"What to Do if You Might Miss a Payment",category:"Repayments",summary:"Act early, communicate through official channels and understand any options in writing.",body:["If you expect a payment problem, review your agreement and contact the lender as early as possible using verified contact details. Explain what you can, ask what options may be available and whether charges or other consequences could apply. Do not assume that a proposed change is approved until the provider confirms it.","Keep a record of the conversation and any revised terms. Avoid taking another loan automatically to cover the payment; first compare the new total cost and consider whether it creates a larger repayment problem."]},
+  {title:"What to Do After a Repayment Is Missed",category:"Repayments",summary:"Check the account, contact the lender and keep a clear record of what happens next.",body:["Check the agreement and your transaction history to confirm the amount and date involved. Contact the lender through an official channel, explain the situation and ask for the current balance, any applicable charges and possible next steps. Keep messages, receipts and reference numbers together.","Do not ignore communications, but verify that a message really comes from the provider before sharing information or paying. Never disclose a PIN, password or one-time code. If you dispute a charge, describe the issue in writing and use the provider’s formal complaint route."]},
+  {title:"Can You Repay a Loan Early?",category:"Repayments",summary:"Check the agreement for early repayment steps and how the final amount is calculated.",body:["Early repayment rules depend on the lender and agreement. Before sending money, ask for a settlement figure, the date it is valid through and whether any charges or adjustments apply. Do not assume that paying the principal shown in an old statement closes the account.","Use the provider’s official payment route and save confirmation. Check that the account is updated to show the loan is settled, and ask for written confirmation if needed. If the final balance looks wrong, request a breakdown."]},
+  {title:"Keeping Proof of Loan Payments",category:"Repayments",summary:"Receipts and records help you resolve delays, incorrect balances or payment disputes.",body:["Save each payment confirmation, including the date, amount, payment method and transaction reference. Keep a copy of the agreement and any updated schedule in a secure place. Avoid storing sensitive account credentials alongside these records.","Check the lender’s account after payment to confirm it has been credited. If a transaction is missing, contact support through a verified route and provide the reference number. A confirmation from your payment service does not always mean the lender’s records have updated instantly."]},
+  {title:"How Loan Fees Affect Affordability",category:"Loan Costs",summary:"A fee changes what you receive or repay; include it in your comparison.",body:["A fee may be deducted before disbursement, added to the balance or charged separately, depending on the product terms. Ask whether the amount shown is taken from the funds you receive and whether other charges can arise later. Compare the cash you actually get with the full amount due.","Include all disclosed fees when deciding whether a loan is affordable. If a charge is not explained in the written terms, seek clarification from the provider before proceeding. Do not rely on an informal estimate from an unverified intermediary."]},
+  {title:"Comparing Repayment Periods",category:"Loan Costs",summary:"A longer or shorter term changes payment size and may also change total cost.",body:["A longer repayment period can spread payments out, but it may affect the total amount paid depending on the product’s pricing. A shorter period may mean larger individual payments. Ask the provider for the full schedule and total payable for each term being considered.","Compare terms using the same principal and make sure each proposed payment fits your budget. Avoid choosing a period based only on the smallest displayed installment; review the total obligation and all dates."]},
+  {title:"Why a Small Loan Still Deserves Careful Review",category:"Loan Costs",summary:"Small principal amounts can still have important fees, dates and consequences.",body:["A small loan can be easy to underestimate, especially if repayment is due soon. Read the same details you would review for a larger loan: amount received, total payable, fees, due date, late-payment consequences and the lender’s contact route.","Decide whether the repayment fits alongside essentials and existing commitments. A manageable amount is based on your circumstances, not just the size of the principal or the speed of approval."]},
+  {title:"Reading Loan Advertisements Carefully",category:"Comparing Loans",summary:"Treat promotional claims as a starting point and verify the actual offer in writing.",body:["An advertisement may highlight speed, a starting rate or an illustrative amount. Those details may not apply to every applicant or product. Check the conditions and compare them with the personalized written offer and agreement.","Be wary of guarantees, countdown pressure or claims that you must pay a person to unlock an offer. Verify the provider independently and do not submit personal information through a link in an unexpected message until you have confirmed it is genuine."]},
+  {title:"Loan Pre-Approval: What It Does and Does Not Mean",category:"Comparing Loans",summary:"A preliminary offer may be conditional and is not always a final lending decision.",body:["A pre-approval or eligibility indication can be based on preliminary information and may have conditions. The final amount, price or availability can differ after the provider completes its process. Read the wording carefully and ask what remains to be verified.","Do not make a purchase or take on another obligation based only on an informal indication. Confirm the final terms in the written agreement before accepting, and check that repayment remains affordable."]},
+  {title:"Comparing Loan Apps Safely",category:"Digital Safety",summary:"Verify the app’s identity, permissions and terms before installing or applying.",body:["Find the app through a source you can verify and check the developer name, current privacy notice and contact information. Review the permissions requested and consider whether they make sense for the service. App listings and names can change, so do not rely on a familiar logo alone.","Read the loan terms in the app before accepting and keep a copy. Avoid unofficial download links, modified app files and people who offer to apply on your behalf in exchange for your credentials."]},
+  {title:"Checking Who Is Behind a Loan Offer",category:"Digital Safety",summary:"Confirm the lender’s identity and the channel before sharing data or sending money.",body:["Look for the provider’s legal name, official website, contact details and written product terms. Verify these details independently rather than trusting a number or link included in an unsolicited message. Names and branding can be copied by impostors.","If you are unsure, pause and contact the provider using a channel you found independently. Do not pay a stranger to release a loan or share authentication codes. If the identity cannot be verified, do not proceed."]},
+  {title:"Common Warning Signs of Loan Scams",category:"Scam Awareness",summary:"Recognize pressure tactics, upfront-fee demands and requests for secret credentials.",body:["Be cautious of guaranteed approval, urgent threats, unusually generous promises or a demand to pay an individual before receiving a loan. Scammers may imitate real companies and use convincing logos or copied websites. Verify every offer independently.","A legitimate application should not require you to reveal your account PIN, password or one-time code to a person. Stop communication if pressured, do not send money, and report suspicious activity to the relevant service or authority through its official reporting route."]},
+  {title:"Upfront Loan Fees: How to Check a Request",category:"Scam Awareness",summary:"Do not pay an unexpected person; verify every charge in the lender’s formal terms.",body:["Some products may disclose charges under their written terms, but an unexpected payment request from an agent or personal account is a warning sign. Check whether the fee appears in the official agreement and confirm directly with the verified provider before paying anything.","Never send money to guarantee approval, speed up a decision or release funds based solely on a message. If the lender cannot confirm the request through an official channel, do not pay. Save the message and transaction details if you need to report it."]},
+  {title:"Protecting Your PINs and One-Time Codes",category:"Digital Safety",summary:"Authentication secrets should stay private, even when a caller claims to be lender support.",body:["A PIN, password or one-time security code can allow someone to access an account or approve a transaction. Do not read these details aloud, send them in a chat or enter them into a page reached through an unsolicited link. Genuine support should not need you to reveal your secret credentials.","If you already shared a code or suspect access, contact the relevant bank, mobile-money provider or service using its official emergency channel. Change affected credentials where appropriate and monitor account activity."]},
+  {title:"Protecting Your Personal Information When Applying",category:"Privacy",summary:"Share only what the verified process requires and understand how information is handled.",body:["Read the provider’s privacy notice and check what information the application requests, why it is needed and how to contact the organization. Submit information only through a verified official app or website. Do not send identity documents to an unknown person offering informal assistance.","Use a secure device and connection, lock your phone and avoid saving passwords where others can access them. If a request seems excessive or unrelated, pause and ask the provider for an explanation before continuing."]},
+  {title:"Reviewing App Permissions",category:"Privacy",summary:"Understand the permissions an app requests and revisit them in your device settings.",body:["Before installing or using an app, review its requested permissions and ask whether each one is relevant to the feature you need. Operating systems let you manage permissions, though changing them may affect how an app functions. The provider’s privacy notice should explain its data practices.","If an app asks for access you do not understand, do not grant it automatically. Check the official explanation or contact support. Uninstall apps you no longer use and review permissions periodically."]},
+  {title:"Using Public Wi-Fi for Financial Tasks",category:"Digital Safety",summary:"Reduce exposure when using shared networks to access financial or loan accounts.",body:["Public networks may not offer the same protections as a trusted private connection. Avoid entering sensitive credentials over a network you do not trust, keep your device software updated and use only the verified official app or website. A lock icon alone does not prove that a page belongs to the genuine provider.","If you must use a shared connection, avoid saving passwords and sign out when finished. Enable available account protections and monitor activity. Never share a one-time code with someone who contacts you unexpectedly."]},
+  {title:"What to Do if You Suspect Identity Misuse",category:"Digital Safety",summary:"Act promptly to protect accounts and contact affected organizations through verified channels.",body:["If you think someone used your identity to apply for credit or access an account, contact the relevant provider using independently verified details. Ask it to secure the account, record the report and explain any dispute process. Also contact your financial service provider if payment access may be affected.","Change compromised passwords, secure your phone and email accounts, and preserve messages or notices related to the incident. Follow guidance from appropriate local authorities and official consumer-support channels. Do not pay someone who promises to erase a record or guarantee a result."]},
+  {title:"Creating a Monthly Budget Before Borrowing",category:"Budgeting",summary:"A simple income-and-expense review can show whether a proposed repayment fits.",body:["Write down reliable monthly income, essential bills, food, transport, school or care costs, and existing debt payments. Include irregular costs by estimating their monthly share. Compare the total with income and account for a buffer rather than assuming every month will go exactly to plan.","Then test the proposed loan schedule against the remaining amount. If a payment would force you to miss essentials or rely on more credit, the loan may not be affordable. Revisit the budget whenever income or expenses change."]},
+  {title:"Planning for Irregular Income",category:"Budgeting",summary:"Use conservative income estimates and a cash buffer when pay varies from month to month.",body:["When income varies, avoid budgeting from your best month. Review several recent months, identify a conservative amount you can reasonably expect and note seasonal changes. Plan essential expenses first and keep a buffer for low-income periods where possible.","Check whether each repayment date falls after income you can reasonably rely on. If repayment depends on a hoped-for job, sale or bonus, the plan carries uncertainty. Consider postponing borrowing or exploring other options if the schedule is too fragile."]},
+  {title:"Avoiding a Cycle of Repeat Borrowing",category:"Responsible Borrowing",summary:"Repeated loans to cover earlier repayments can make a shortfall harder to resolve.",body:["Using a new loan to repay an existing one may add costs and move the same problem forward. Before borrowing again, list all balances, payment dates and total amounts due. Work out whether income covers essentials and debts without needing another loan.","Contact providers early to ask what options may be available, and consider trusted financial guidance. Do not take a consolidation or refinancing offer without checking the complete terms, total cost and whether it actually improves your situation."]},
+  {title:"Talking to a Lender About Financial Difficulty",category:"Repayments",summary:"Prepare facts, ask clear questions and keep written records of any discussion.",body:["Before contacting the lender, note your account reference, what you can afford and when your circumstances may change. Ask about available options, any charges, and how an agreed change affects the balance and future dates. Use official contact details and be honest about what you can manage.","Request written confirmation before relying on a new arrangement. Keep copies of messages and note the date and name or reference for calls. If the response is unclear, use the provider’s formal complaint process."]},
+  {title:"How to Make a Loan Complaint",category:"Consumer Help",summary:"A clear, documented complaint is easier for a provider to investigate.",body:["Gather the agreement, statements, payment receipts and a timeline of what happened. State the problem, the dates, what you have already tried and the outcome you are requesting. Send it through the provider’s official complaint channel and keep a copy.","Ask for a complaint reference and the expected response process. If you remain dissatisfied, check the provider’s published escalation route and seek guidance from an appropriate official consumer or financial channel. Do not post account credentials publicly while seeking help."]},
+  {title:"Keeping Loan Documents Organized",category:"Practical Tips",summary:"Store agreements, schedules, receipts and complaint records so you can find them later.",body:["Keep the signed or accepted agreement, payment schedule, provider messages and each transaction receipt together in a secure folder. Use clear filenames and dates. If storing documents digitally, protect your device and account with a strong passcode and available security settings.","Retain records for as long as they may be relevant to the agreement or a dispute. Avoid storing PINs, passwords or one-time codes alongside loan documents. Back up important records to a secure location you control."]},
+  {title:"Checking a Loan Account Statement",category:"Repayments",summary:"Compare posted payments, charges and the outstanding balance with your own records.",body:["Review the statement for the opening balance, payments received, fees or adjustments, and current amount due. Compare each entry with your receipts and the contract. Ask for an explanation if a charge is unfamiliar or a payment is missing.","Raise discrepancies promptly through official support and provide copies of relevant references. Keep the response and any corrected statement. Do not assume a displayed balance is final if a payment is still processing."]},
+  {title:"Understanding Loan Balances",category:"Loan Costs",summary:"The amount outstanding can change with payments and charges described in your agreement.",body:["A balance may include principal, accrued interest, fees or other items as defined in the contract. Check the date the balance is calculated and whether a payment has been credited. Ask for an itemized breakdown if the figure is not clear.","Use a current settlement or payoff figure before closing an account. Compare the breakdown against your agreement and payment history, and dispute unexplained items with the provider in writing."]},
+  {title:"Does Taking a Loan Improve Your Credit Record?",category:"Credit Information",summary:"Credit outcomes depend on reporting, provider practices and your repayment history.",body:["Do not assume that borrowing automatically improves a credit record. Whether an account is reported, what information is shared and how it is used can depend on the provider and applicable processes. Ask the lender what it reports and check relevant official information sources.","Repay according to the agreement and keep proof, but do not borrow solely to try to build a record. If you find information you believe is inaccurate, follow the relevant provider or bureau dispute process and retain supporting documents."]},
+  {title:"Checking and Correcting Credit Information",category:"Credit Information",summary:"Use official channels to understand a record and dispute information you believe is wrong.",body:["If you are concerned about a credit record, identify the organization that holds or supplied the information and follow its official access process. Compare the information with your statements and payment receipts. Keep copies of the report and documents that support your concern.","Submit a specific correction request through the published dispute route and keep its reference. Avoid paying an unofficial intermediary who promises to remove accurate information or guarantee a credit outcome."]},
+  {title:"What a Guarantor Should Understand",category:"Loan Checklist",summary:"A guarantor may take on obligations; read the contract rather than relying on verbal assurances.",body:["Before agreeing to guarantee a loan, read the exact terms describing when you could be asked to pay and what amount or costs may be involved. Ask the lender questions directly and consider independent advice. Do not sign a blank or incomplete document.","Make sure you understand how the arrangement could affect your own finances and relationship with the borrower. Keep a copy of every document and do not agree under pressure or based only on a promise that you will never be contacted."]},
+  {title:"Borrowing with a Co-Applicant",category:"Loan Checklist",summary:"Clarify each applicant’s responsibilities and how the lender handles account information.",body:["A co-applicant may have responsibilities under the agreement, and those duties depend on the contract. Read whether each person is jointly responsible, who receives notices and how payments are handled. Make sure both applicants understand the full amount and schedule.","Discuss a repayment plan before applying and keep copies of the same documents. Do not assume that one applicant can remove the other or change the agreement without the provider’s written approval."]},
+  {title:"Loan Scams on Social Media and Messaging Apps",category:"Scam Awareness",summary:"Fake profiles and copied branding can make fraudulent offers look familiar.",body:["Scammers may advertise in groups, send direct messages or impersonate a lender’s staff. Treat unsolicited offers cautiously, especially those promising guaranteed approval or asking for fees and sensitive information. A profile picture or logo is easy to copy.","Find the provider’s official contact details independently and ask whether the offer and agent are genuine. Do not click suspicious links, share authentication codes or send money to a personal account. Save evidence and report the account through the platform and relevant official channels."]},
+  {title:"Spotting Fake Loan Websites",category:"Scam Awareness",summary:"Check the domain, contact information and payment requests before entering personal data.",body:["Look closely at the web address and compare it with the provider’s independently verified official domain. Impostors may use misspellings, extra words or copied design. Check that the site explains the organization, product terms, privacy practices and support channels.","Do not treat a professional-looking page as proof of legitimacy. Avoid entering personal details after following an unsolicited link, and never pay a supposed release fee to an unknown account. When uncertain, close the page and contact the provider independently."]},
+  {title:"Securing Your Phone for Financial Apps",category:"Digital Safety",summary:"Basic device habits can reduce the risk of unauthorized access to financial accounts.",body:["Use a screen lock, install operating-system and app updates, and download apps only from sources you can verify. Remove apps you no longer need and review their permissions. Avoid sharing an unlocked device with people you do not trust.","Secure the email and phone number used for account recovery, since access to them can affect other accounts. If your device is lost, use the official tools and contact your financial providers promptly. Never store account PINs in plain text."]},
+  {title:"What to Do After a Phone or SIM Is Lost",category:"Digital Safety",summary:"Secure accounts quickly and use verified support contacts to limit unauthorized access.",body:["Use your mobile provider’s official process to report a lost SIM or device and ask how to secure the number. Contact financial services whose accounts rely on that phone, change compromised credentials and review recent activity. Use another trusted device and verified contact details.","Do not respond to messages asking for a recovery code or PIN. Keep records of reports and follow the provider’s steps to restore access safely. If you see unauthorized transactions, report them immediately to the relevant service."]},
+  {title:"Recognizing Loan-Related Phishing Messages",category:"Scam Awareness",summary:"Unexpected links and urgent requests can be designed to steal your login or payment details.",body:["A phishing message may imitate a lender and claim that your account will be blocked, your application approved or a payment overdue. It may direct you to a copied sign-in page or ask for a verification code. Urgency and personal details in the message do not prove it is genuine.","Do not use the message link. Open the official app or type a verified address yourself and check for notices there. Report suspicious messages through the provider’s official channel and delete them after preserving evidence if needed."]},
+  {title:"How to Verify a Payment Request",category:"Scam Awareness",summary:"Confirm the payee, amount and purpose in the official agreement before transferring funds.",body:["Check the payment instructions in your loan agreement or official account. Verify the recipient name and amount, especially if a message says the lender has changed its payment details. Contact the provider using a previously verified channel before acting on changes.","Do not pay a personal account or a new number solely because an agent insists. Keep a receipt and check that the payment is reflected in your loan account. If money went to a suspicious recipient, contact your payment provider immediately."]},
+  {title:"Using a Loan Calculator Responsibly",category:"Practical Tips",summary:"A calculator is useful for estimates, but it cannot replace the lender’s actual schedule.",body:["Enter the principal, rate, period and calculation method that match the provider’s offer. A simple flat-interest calculator may not reflect reducing-balance interest, fees, uneven payments or other contractual charges. Treat its output as an illustration only.","Compare the estimate with the written repayment schedule and ask the lender to explain differences. Do not make a decision based solely on a calculator result or an assumed rate that the provider has not confirmed."]},
+  {title:"How to Estimate a Monthly Repayment",category:"Loan Costs",summary:"Divide the full amount due only when payments are equal; otherwise use the schedule.",body:["If a loan has a single total repayment divided into equal monthly installments, an estimate can be made by dividing the total payable by the number of installments. But some agreements use different schedules, fees or payment dates, so this shortcut may not apply.","Use the lender’s actual schedule to confirm each installment and date. Check whether the quoted total includes every charge and compare it with your available budget before accepting."]},
+  {title:"Why the Advertised Rate Is Not the Whole Story",category:"Comparing Loans",summary:"The method, term, fees and amount received all affect what a loan costs you.",body:["A percentage is meaningful only with its calculation method, time period and loan balance. Additional charges or deductions can change the total amount you receive or repay. Two offers with a similar headline rate may therefore have different repayment schedules and totals.","Ask each provider for the total payable and itemized charges for the same amount and term. Review the contract for conditions that can change the cost, including late payment terms, and compare the actual figures."]},
+  {title:"Choosing Between a Bank Loan and a Digital Loan",category:"Comparing Loans",summary:"Compare the specific terms, service and repayment fit rather than assuming one category is best.",body:["Products from banks and digital providers can differ in application process, eligibility, timing, pricing, support and repayment structure. These features vary by provider and can change. Compare current written terms for the exact amount and period you need.","Consider access to customer support, the privacy notice and how you can raise a complaint, as well as total cost. Choose only an option you understand and can afford; a familiar institution or quick application is not automatically the right fit."]},
+  {title:"Evaluating a Loan Provider’s Customer Support",category:"Comparing Loans",summary:"Accessible, verifiable support matters before and after accepting a loan.",body:["Check whether the provider gives clear official contact routes and explains how to ask questions or make a complaint. Test that the channels are listed on independently verified materials rather than only in a message from an unknown agent. Keep a record of responses about material terms.","Good support does not replace a clear contract, but it can help you understand the process and resolve account issues. If you cannot identify a reliable way to reach the lender, pause before sharing sensitive information or accepting an offer."]},
+  {title:"Understanding Changes to Loan Terms",category:"Loan Checklist",summary:"Find out how the provider communicates changes and whether you must agree to them.",body:["Review the agreement for language about term changes, notices and your choices. Ask the provider how it would notify you of a change and whether your consent is needed. Do not assume that an app notification or a new screen automatically explains the effect on your obligation.","Save notices and compare any revised schedule with the original. If you do not understand a change, ask the lender in writing before acting. Seek appropriate advice if a material dispute remains unresolved."]},
+  {title:"Loan Renewal and Extension Offers",category:"Loan Costs",summary:"An extension can change the due date and total cost; request the full revised terms.",body:["Before accepting an extension or renewal, ask whether additional interest or fees apply, what the new total payable will be and whether any amount becomes due immediately. Check whether the offer replaces the existing agreement or adds a separate obligation.","Compare the new schedule with your budget and get written confirmation. An extension may provide time but can increase the overall cost. Do not accept simply to stop reminder messages without understanding the consequences."]},
+  {title:"Debt Consolidation: Questions Before You Proceed",category:"Responsible Borrowing",summary:"A combined payment is not necessarily cheaper; compare all costs and conditions.",body:["List every debt balance, payment, due date and remaining cost, then compare them with the proposed consolidation agreement. Check fees, term, total payable, whether existing accounts will actually be settled and what happens if the new loan is late. A smaller monthly payment can come with a longer term or higher total cost.","Confirm settlement instructions directly with each provider and keep evidence that accounts are closed or updated. Avoid taking a new loan based only on a sales claim that it will improve your finances. Consider independent advice if the terms are complex."]},
+  {title:"Borrowing for School or Household Expenses",category:"Responsible Borrowing",summary:"Plan for recurring costs and avoid treating repeat borrowing as a lasting budget solution.",body:["Separate one-time expenses from costs that recur every month. Estimate the full amount needed, timing and any alternatives such as a payment plan. If a loan is considered, compare the due dates with reliable income and protect essential spending.","A loan may address a one-time timing gap, but repeated borrowing for everyday expenses can signal that income and costs do not balance. Review the budget and seek trusted support where possible rather than relying on a series of short-term loans."]},
+  {title:"Borrowing to Start or Support a Small Business",category:"Responsible Borrowing",summary:"Estimate cash flow conservatively and keep business and personal obligations visible.",body:["Before borrowing, estimate when the business will receive revenue and what costs must be paid first. Use conservative assumptions and include loan payments, inventory, rent, wages and household obligations. A promising sales forecast is not guaranteed income.","Check whether the repayment dates align with cash flow and what happens in a slow month. Read any personal guarantee or security terms carefully. Avoid using essential household funds for a business repayment without understanding the risk."]},
+  {title:"A Safer Way to Ask for Help with a Loan App",category:"Digital Safety",summary:"Get assistance without handing over account access or authentication secrets.",body:["If you need help navigating an app, ask the provider’s verified support team or a trusted person to explain the steps while you remain in control of your device. Read each screen yourself and confirm the amount and terms before accepting. Never hand over your PIN, password or one-time code.","Avoid remote-access requests from unsolicited callers and do not install software at an unknown person’s direction. If someone has already accessed your device or account, contact the relevant service promptly and secure your credentials."]},
+  {title:"How to Read a Loan Privacy Notice",category:"Privacy",summary:"Look for what data is collected, why it is used, sharing practices and contact options.",body:["A privacy notice should explain the types of information collected, purposes, retention or sharing practices, and how to contact the organization about privacy questions. Read it before submitting sensitive details. If wording is unclear, ask the provider how a specific data type will be used.","Consider whether requested permissions and information align with the service. Keep a copy or note the version and date. Do not assume that uninstalling an app automatically deletes data already provided; ask the provider about its process."]},
+  {title:"When to Stop and Recheck a Loan Offer",category:"Practical Tips",summary:"A pause is sensible when details conflict, pressure rises or you cannot verify the lender.",body:["Stop if the figures on the offer and contract differ, a fee appears unexpectedly, the lender’s identity is uncertain or someone pressures you to accept immediately. Save the materials and contact the provider independently to verify the terms. Do not send money or credentials while you investigate.","Continue only when you can explain the total payable, dates, fees and support route in your own words. If a key question remains unanswered, you can decline the offer. An available loan is not an obligation to borrow."]},
+  {title:"A Responsible Borrowing Checklist",category:"Loan Checklist",summary:"A final set of checks to use before accepting any digital or traditional loan.",body:["Confirm the lender’s identity and use its official channel. Read the agreement, amount received, total payable, interest method, charges, due dates and late-payment terms. Keep a copy, and ask questions until the figures make sense.","Check the repayment against a realistic budget and existing obligations. Protect your PINs and codes, avoid upfront payments to unknown people, and consider alternatives if repayment depends on taking more credit. Borrow only when the purpose, cost and repayment plan are clear."]}
+];
+
+const grid = document.getElementById("articleGrid");
+const library = document.getElementById("library");
+const reader = document.getElementById("reader");
+const searchInput = document.getElementById("searchInput");
+const countLabel = document.getElementById("countLabel");
+
+function slugify(text){
+  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
-
-function calculateLoan(){
-  const amount = parseFloat(document.getElementById("loanAmount").value);
-  const rate = parseFloat(document.getElementById("interestRate").value);
-  const months = parseInt(document.getElementById("loanPeriod").value);
-  const result = document.getElementById("calculatorResult");
-
-  if(!amount || amount <= 0 || rate < 0 || !Number.isFinite(rate) || !months || months <= 0){
-    result.innerHTML = "Please enter valid loan details.";
-    return;
-  }
-
-  const interest = amount * (rate / 100);
-  const total = amount + interest;
-  const monthly = total / months;
-
-  result.innerHTML = `
-    Estimated Interest: <strong>KSh ${interest.toLocaleString("en-KE",{maximumFractionDigits:2})}</strong>
-    <br>
-    Total Repayment: <strong>KSh ${total.toLocaleString("en-KE",{maximumFractionDigits:2})}</strong>
-    <br>
-    Estimated Monthly Payment: <strong>KSh ${monthly.toLocaleString("en-KE",{maximumFractionDigits:2})}</strong>
-  `;
+function make(tag, className, text){
+  const el=document.createElement(tag);
+  if(className) el.className=className;
+  if(text!==undefined) el.textContent=text;
+  return el;
 }
-
-function searchSite(){
-  const input = document.getElementById("siteSearch").value.trim().toLowerCase();
-  const items = document.querySelectorAll(".searchable");
-
-  if(!input){
-    alert("Enter a provider or article to search.");
-    return;
-  }
-
-  let found = 0;
-
-  items.forEach(item => {
-    const matches = item.innerText.toLowerCase().includes(input);
-    item.style.display = matches ? "block" : "none";
-    if(matches) found++;
+function renderCards(query=""){
+  const q=query.trim().toLowerCase();
+  const filtered=articles.filter(a=>`${a.title} ${a.category} ${a.summary} ${a.body.join(" ")}`.toLowerCase().includes(q));
+  grid.replaceChildren();
+  countLabel.textContent=q?`${filtered.length} article${filtered.length===1?"":"s"} match “${query.trim()}”.`:`${articles.length} full articles. Select any title to read the guide.`;
+  if(!filtered.length){grid.append(make("p","empty","No matching articles. Try a different search term."));return;}
+  filtered.forEach(article=>{
+    const card=make("section","card");
+    card.append(make("span","tag",article.category),make("h3","",article.title),make("p","",article.summary));
+    const link=make("a","", "Read full article →");
+    link.href=`#article/${slugify(article.title)}`;
+    card.append(link);grid.append(card);
   });
-
-  if(found === 0){
-    alert("No matching provider or article found.");
-  }else{
-    document.getElementById("providers").scrollIntoView({behavior:"smooth"});
-  }
 }
-
-document.getElementById("siteSearch").addEventListener("keydown", function(e){
-  if(e.key === "Enter"){
-    searchSite();
+function renderArticle(){
+  const match=location.hash.match(/^#article\/(.+)$/);
+  const article=match&&articles.find(a=>slugify(a.title)===match[1]);
+  if(!article){
+    reader.replaceChildren();
+    reader.classList.remove("active");
+    library.classList.remove("hidden");
+    renderCards(searchInput.value);
+    return;
   }
+  library.classList.add("hidden");
+  reader.classList.add("active");
+  reader.replaceChildren();
+  const back=make("a","back","← Back to all articles");
+  back.href="#articles";
+  reader.append(back,make("span","tag",article.category),make("h1","",article.title),make("p","summary",article.summary));
+  const copy=make("div","body-copy");
+  article.body.forEach((text,index)=>{
+    if(index===1) copy.append(make("h2","", "What to keep in mind"));
+    copy.append(make("p","",text));
+  });
+  reader.append(copy);
+  const note=make("aside","notice");
+  note.append(make("strong","","Important: "),document.createTextNode("This article is general educational information, not financial, legal or credit advice. Loan terms and applicable requirements can change. Confirm current details directly with the relevant provider and consider your circumstances before making a decision."));
+  reader.append(note);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("searchForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  if(location.hash.startsWith("#article/")) history.pushState(null,"", "#articles");
+  renderArticle();
+  renderCards(searchInput.value);
+  document.getElementById("library").scrollIntoView({behavior:"smooth"});
 });
+window.addEventListener("hashchange",renderArticle);
+renderCards();
+renderArticle();
 </script>
-
 </body>
-    </html>
+</html>
